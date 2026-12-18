@@ -10,7 +10,7 @@
  */
 
 
-
+#include "device_file.h"
 #include <linux/fs.h>
 #include <linux/gpio.h>
 #include <linux/module.h>
@@ -43,12 +43,7 @@ int __init LED_driver_init(void){
         goto release_gpio;
     }
 
-
-    
-
     printk(KERN_INFO"GPIO driver initialized\n");
-    
-
 
     return 0;
 

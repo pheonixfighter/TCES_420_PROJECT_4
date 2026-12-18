@@ -1,6 +1,6 @@
 /**
  * @file device_file.h
- * @author your name (you@domain.com)
+ * @author Robert Cromer
  * @brief 
  * @version 0.1
  * @date 2026-12-17
@@ -9,8 +9,12 @@
  * 
  */
 
-int main(void){
+#ifndef DEVICE_FILE_H_
+#define DEVICE_FILE_H_
 
+#include <linux/compiler.h>
 
-    return 0;
-}
+__must_check int register_device(void);
+void unregister_device(void);
+
+#endif
