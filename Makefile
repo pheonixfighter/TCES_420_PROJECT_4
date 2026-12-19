@@ -1,9 +1,10 @@
 TARGET_MODULE=GPIO_LED_Driver
+DRIVER_DIRECTORY = LED_driver
 
 # If we are using the kernel build system
 ifneq ($(KERNELRELEASE),)
 	obj-m +=$(TARGET_MODULE).o
-	$(TARGET_MODULE)-y += main.o device_file.o
+	$(TARGET_MODULE)-y += $(LED_driver)/main.o $(LED_driver)/device_file.o
 
 # If we are gunning without kernel byild system
 else
