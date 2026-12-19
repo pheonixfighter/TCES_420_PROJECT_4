@@ -18,7 +18,7 @@
 #include <linux/kernel.h>
 #include <linux/init.h>
 
-#define GPIO_LED_PIN_NUMBER 569
+#define GPIO_LED_PIN_NUMBER 589
 
 dev_t dev_number = 0;
 static char driver_name[] = "LED-GPIO-Driver";
@@ -89,10 +89,10 @@ int register_device(void){
     if (IS_ERR(g_class)){
         result = PTR_ERR(g_class);
         pr_err("%s: class_created failed: %d\n", driver_name, result);
-        goto err_class_destroy;
+        goto err_cdev_del;
     }
 
-    g_device = device_create(g_class, NULL, dev_number, NULL, driver_name);
+    g_device = device_create(g_class, NULL, dev_number, NULL, "%s", driver_name);
     if(IS_ERR(g_device)){
         result = PTR_ERR(g_device);
         pr_err("%s: device_create failed: %d\n", driver_name, result);
