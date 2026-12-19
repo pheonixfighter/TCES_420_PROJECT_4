@@ -27,6 +27,9 @@ MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("LED GPIO driver");
 MODULE_AUTHOR("Robert Cromer");
 
+int LED_driver_init(void);
+void LED_driver_exit(void);
+
 
 int LED_driver_init(){
 
