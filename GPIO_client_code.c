@@ -16,14 +16,14 @@
 #include <unistd.h>
 
 
-char driver_file_name[] = "/dev/LED-GPIO-DRIVER";
+char driver_file_name[] = "/dev/LED-GPIO-Driver";
 
 int main(int argc, char *argv[])
 {  
     int driver_file = open(driver_file_name, O_RDWR);
 
     if (driver_file < 0){
-        perror("File opening failed");
+        perror("File opening failed\n");
         return 1;
     }
 
