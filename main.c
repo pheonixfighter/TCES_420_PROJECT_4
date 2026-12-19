@@ -27,7 +27,8 @@ MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("LED GPIO driver");
 MODULE_AUTHOR("Robert Cromer");
 
-int LED_driver_init(void){
+
+int LED_driver_init(){
 
     int result = 0;
     pr_notice("LED GPIO driger: Initializaiont started\n");
@@ -50,7 +51,7 @@ int LED_driver_init(void){
     return result;
 }
 
-void LED_driver_exit(void){
+void LED_driver_exit(){
     pr_notice("LED GPIO Driver: Exiting\n");
     gpio_set_value_cansleep(GPIO_LED_PIN_NUMBER, GPIO_LOW);
     gpio_free(GPIO_LED_PIN_NUMBER);
