@@ -4,7 +4,7 @@ DRIVER_DIRECTORY = LED_driver
 # If we are using the kernel build system
 ifneq ($(KERNELRELEASE),)
 	obj-m +=$(TARGET_MODULE).o
-	$(TARGET_MODULE)-y += $(LED_driver)/main.o $(LED_driver)/device_file.o
+	$(TARGET_MODULE)-y += $(DRIVER_DIRECTORY)/main.o $(DRIVER_DIRECTORY)/device_file.o
 
 # If we are gunning without kernel byild system
 else
@@ -18,12 +18,12 @@ all: GPIO_client_code.c
 
 clean:
 # run kernel build system to cleanup in current directory
-	$(MAKE) -C $(BUILDSYSTEM_DIR) M=$(PWD) cleanup
+	$(MAKE) -C $(BUILDSYSTEM_DIR) M=$(PWD) clean
 
 load:
-	insmod ./$(TARGET_MODULE).ko
+	sudo insmod ./$(TARGET_MODULE).ko
 
 unload: 
-	rmmod ./$(TARGET_MODULE).ko
+	sudo rmmod ./$(TARGET_MODULE).ko
 
 endif
