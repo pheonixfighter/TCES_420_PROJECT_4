@@ -8,7 +8,7 @@ ifneq ($(KERNELRELEASE),)
 # If we are gunning without kernel byild system
 else
 	BUILDSYSTEM_DIR:=/lib/modules/$(shell uname -r)/build
-	PWD:=(shell pwd)
+	PWD:=$(shell pwd)
 
 all: 
 # run kernel bul=ild system to make moudle
