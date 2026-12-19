@@ -10,9 +10,10 @@ else
 	BUILDSYSTEM_DIR:=/lib/modules/$(shell uname -r)/build
 	PWD:=$(shell pwd)
 
-all: 
+all: GPIO_client_code.c
 # run kernel bul=ild system to make moudle
 	$(MAKE) -C $(BUILDSYSTEM_DIR) M=$(PWD) modules
+	gcc GPIO_client_code.c -o LED_client_program
 
 clean:
 # run kernel build system to cleanup in current directory
