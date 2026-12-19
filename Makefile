@@ -7,7 +7,7 @@ ifneq ($(KERNELRELEASE),)
 
 # If we are gunning without kernel byild system
 else
-	BUILDSYSTEM_DIR:=/lib/modules/$(shell uname-r)/build
+	BUILDSYSTEM_DIR:=/lib/modules/$(shell uname -r)/build
 	PWD:=(shell pwd)
 
 all: 
