@@ -31,7 +31,7 @@ int LED_driver_init(void);
 void LED_driver_exit(void);
 
 
-int LED_driver_init(){
+int __init LED_driver_init(){
 
     int result = 0;
     pr_notice("LED GPIO driger: Initializaiont started\n");
@@ -54,7 +54,7 @@ int LED_driver_init(){
     return result;
 }
 
-void LED_driver_exit(){
+void __exit LED_driver_exit(){
     pr_notice("LED GPIO Driver: Exiting\n");
     gpio_set_value_cansleep(GPIO_LED_PIN_NUMBER, GPIO_LOW);
     gpio_free(GPIO_LED_PIN_NUMBER);
