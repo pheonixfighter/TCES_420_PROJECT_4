@@ -18,7 +18,7 @@
 #include <linux/kernel.h>
 #include <linux/init.h>
 
-#define GPIO_LED_PIN_NUMBER 589
+#define GPIO_LED_PIN_NUMBER 74
 
 dev_t dev_number = 0;
 static char driver_name[] = "LED-GPIO-Driver";
