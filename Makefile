@@ -2,7 +2,7 @@ TARGET_MODULE=GPIO_LED_Driver
 
 # If we are using the kernel build system
 ifneq ($(KERNELRELEASE),)
-	obj-m +=$(GPIO_LED_Driver).o
+	obj-m +=$(TARGET_MODULE).o
 	$(TARGET_MODULE)-y += main.o device_file.o
 
 # If we are gunning without kernel byild system
