@@ -10,6 +10,7 @@
  */
 
 
+#include "common_constants.h"           
 #include "device_file.h"
 #include <linux/fs.h>
 #include <linux/gpio.h>
@@ -18,7 +19,6 @@
 #include <linux/init.h>
 
 
-#define GPIO_LED_PIN_NUMBER 20
 #define GPIO_LOW 0
 #define GPIO_HIGH 1
 

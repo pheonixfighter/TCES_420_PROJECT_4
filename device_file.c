@@ -9,6 +9,7 @@
  * 
  */
 
+#include "common_constants.h"
 #include "device_file.h"
 #include <linux/fs.h>
 #include <linux/cdev.h>
@@ -18,7 +19,6 @@
 #include <linux/kernel.h>
 #include <linux/init.h>
 
-#define GPIO_LED_PIN_NUMBER 74
 
 dev_t dev_number = 0;
 static char driver_name[] = "LED-GPIO-Driver";
